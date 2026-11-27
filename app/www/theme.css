@@ -1,0 +1,1639 @@
+/* ==========================================================================
+   BIO215 Cancer RNA-seq - design tokens and flat component styles
+   Rules enforced here:
+     - no box-shadow, no drop shadow, no floating layers
+     - 1 px borders and background contrast do the separation work
+     - one accent colour for UI chrome; data colours live in R/palette.R
+     - 4 px spacing grid; card radius 8, control radius 6; body 14/1.5
+   ========================================================================== */
+
+:root {
+  --accent: #2C7FB8;
+  --accent-strong: #1F5F8B;
+  --accent-tint: #EAF3F9;
+  --bg: #FAFBFC;
+  --surface: #FFFFFF;
+  --ink: #1B2733;
+  --muted: #5B6B7B;
+  --line: #DCE3EA;
+  --line-soft: #EDF1F5;
+  --card-line: #7C8A99;
+  --warn-bg: #FFF7E8;
+  --warn-ink: #8A5A00;
+  --warn-line: #EBD5AE;
+  --danger-bg: #FDECEA;
+  --danger-ink: #A3231B;
+  --danger-line: #F0C3BE;
+  --ok-bg: #EAF6EF;
+  --ok-ink: #1E6B45;
+  --ok-line: #BFE0CD;
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --page-max: 1180px;
+  --page-gutter: 24px;
+  --section-gap: 24px;
+  --card-gap: 16px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-display: 28px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --control-pad-y: 6px;
+  --control-pad-x: 12px;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+/* -- base ---------------------------------------------------------------- */
+
+html body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+
+body h1, body .h1 { font-size: var(--text-2xl); line-height: 1.25; }
+body h2, body .h2 { font-size: var(--text-xl); line-height: 1.3; }
+body h3, body .h3 { font-size: var(--text-lg); line-height: 1.4; }
+body h4, body .h4 { font-size: var(--text-md); font-weight: var(--weight-semibold); }
+body small, body .small { font-size: var(--text-xs); }
+
+body h1, body h2, body h3, body h4 {
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}
+
+a { color: var(--accent-strong); text-decoration: none; }
+a:hover { color: var(--accent); text-decoration: underline; }
+
+/* Measure applies to prose paragraphs, not to structured lists. */
+p { max-width: 72ch; }
+.plain-list li,
+.card-notes li,
+.input-hints li { max-width: none; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+
+/* -- kill every shadow --------------------------------------------------- */
+
+.card,
+.card-header,
+.card-body,
+.navbar,
+.dropdown-menu,
+.popover,
+.tooltip,
+.toast,
+.modal-content,
+.offcanvas,
+.accordion,
+.accordion-item,
+.btn,
+.form-control,
+.form-select,
+.nav-tabs .nav-link,
+.nav-pills .nav-link,
+.dataTables_wrapper {
+  box-shadow: none !important;
+}
+
+/* -- shell --------------------------------------------------------------- */
+
+/* Keyboard users get to the content without tabbing through the navbar. The
+   link is the first focusable element (it sits in the navbar brand), is
+   off-screen until it receives focus, and moves focus to the visible main
+   landmark (P11, S4d-04). */
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  z-index: 2000;
+  padding: var(--space-2) var(--space-4);
+  background: var(--accent);
+  color: #FFFFFF;
+  border-radius: var(--radius-control);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  left: var(--space-3);
+  top: var(--space-3);
+  color: #FFFFFF;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-5) var(--page-gutter) var(--space-5);
+  min-width: 0;
+}
+
+/* The navbar and the page content share one container width and one gutter.
+   The body wrapper is cleared so .page-shell is the only horizontal inset. */
+body > .container-fluid {
+  padding-left: 0;
+  padding-right: 0;
+}
+.navbar > .container-fluid {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+.page-main { min-width: 0; }
+
+/* The skip target is focused programmatically; it is not a control, so it does
+   not draw the focus ring itself. */
+.page-main:focus { outline: none; }
+
+/* A long word in a grid item must not widen the grid (P11: the model
+   evaluation columns and the model cards). */
+.bslib-grid > *,
+.bslib-grid-item > * {
+  min-width: 0;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--section-gap);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-head h1 { margin: 0; }
+.page-head__sub {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: var(--text-md);
+}
+.page-head__aside { padding-bottom: 2px; }
+
+/* -- navbar -------------------------------------------------------------- */
+
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+.navbar .navbar-brand,
+.navbar .navbar-brand-text {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+/* Keep the brand's left edge exactly on the page gutter. */
+.navbar .navbar-brand {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.navbar .nav-link {
+  color: var(--muted);
+  font-size: var(--text-md);
+  padding: var(--control-pad-y) var(--control-pad-x);
+  border-radius: var(--radius-control);
+}
+
+.navbar .nav-link:hover { color: var(--accent-strong); background: var(--accent-tint); }
+
+.navbar .nav-link.active {
+  color: var(--accent-strong);
+  background: var(--accent-tint);
+  font-weight: var(--weight-semibold);
+}
+
+/* -- tabs ---------------------------------------------------------------- */
+
+.nav-tabs {
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-tabs .nav-link {
+  border: 0;
+  color: var(--muted);
+  font-size: var(--text-md);
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--accent-strong);
+  background: transparent;
+  border-bottom: 2px solid var(--accent);
+  font-weight: var(--weight-semibold);
+}
+
+.nav-pills { gap: var(--space-2); }
+
+.nav-pills .nav-link {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  background: var(--surface);
+  font-size: var(--text-md);
+  padding: 6px 12px;
+}
+
+.nav-pills .nav-link.active {
+  background: var(--accent-tint);
+  border-color: #C9DEEB;
+  color: var(--accent-strong);
+  font-weight: var(--weight-semibold);
+}
+
+/* -- cards --------------------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-card);
+}
+
+.card-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 44px;
+}
+
+.card-body { padding: var(--space-4); }
+
+/* Keep widgets at their natural height: bslib marks DT/plot outputs as flex
+   fill items, which otherwise pushes later content to the bottom of the card. */
+.card-body > .html-fill-item,
+.card-body > .shiny-html-output,
+.card-body > .shiny-plot-output {
+  flex: 0 0 auto;
+}
+
+.card-note {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  margin: var(--space-4) 0 0;
+}
+
+/* The same note as a bullet list (the Prediction page's input rules). It keeps
+   the card-note size, sits inside the card padding, and indents the markers
+   just enough that the bullet text lines up on one left edge. */
+.card-notes {
+  list-style: disc outside;
+  padding-left: 18px;
+}
+
+.card-notes li + li { margin-top: 2px; }
+
+/* The probability chart's explanation, under the plot on the Prediction page's
+   result cards. A ggplot caption is drawn inside the fixed 260-px panel, so a
+   long sentence was clipped by the card and centred instead of reading left to
+   right. As card text it starts on the card's left edge and wraps with the
+   card. */
+.plot-notes {
+  margin: var(--space-2) 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: left;
+}
+
+.plot-notes li { margin: 0; max-width: none; }
+
+.plot-notes li + li { margin-top: 2px; }
+
+.card-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-top: var(--space-3);
+}
+
+/* -- text-key inputs ------------------------------------------------------ */
+
+.input-hints {
+  margin: var(--space-2) 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.input-hints li { margin: 2px 0; max-width: none; }
+
+.feature-input { margin-top: var(--space-2); }
+
+/* The Apply button and the message it produces belong to one control block:
+   8 px from the hints to the button, 12 px from the button to its status
+   strip. The strip may sit after the chips row, so use the general sibling
+   combinator rather than the adjacent one. */
+.feature-apply { margin-top: var(--space-2); }
+.feature-apply ~ .status-strip { margin-top: var(--space-3); }
+
+.feature-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: var(--space-2);
+}
+
+.feature-chip {
+  font-size: var(--text-xs);
+  padding: 2px 8px;
+  border: 1px solid #C9DEEB;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
+
+/* -- prediction preview table -------------------------------------------- */
+
+.prediction-table {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.prediction-table .dataTables_wrapper { width: 100%; }
+
+.prediction-table .dataTables_scrollBody {
+  min-height: 320px;
+}
+
+.prediction-table table.dataTable {
+  min-width: 100%;
+}
+
+.prediction-table .dataTables_info {
+  padding-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.prediction-table .dataTables_paginate {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line-soft);
+}
+
+.prediction-split { align-items: stretch; }
+.prediction-split .card { height: 100%; }
+
+/* Toolbar above a data table: caption on the left, actions on the right, so a
+   download button never competes with the table's own pagination bar. */
+.panel-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.panel-toolbar .table-caption {
+  margin-bottom: 0;
+}
+
+/* Reserve room for the table, its info line and the pagination bar so the card
+   grows instead of clipping the last row of controls. */
+.dataset-table {
+  min-height: 570px;
+}
+
+.dataset-table .dataTables_wrapper {
+  padding-bottom: var(--space-2);
+}
+
+/* The filter card's Reset button spans the card, so it reads as the way out of
+   an empty selection rather than one more control in the column. */
+.filter-actions {
+  margin-top: var(--space-3);
+}
+
+.filter-actions .btn {
+  width: 100%;
+}
+
+/* DT's empty-table row: the single line a filtered-out table shows. The text is
+   DT's language string, so it carries no markup of its own. */
+.dataset-table .dataTables_empty {
+  padding: var(--space-5) var(--space-4);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* Keep the scroll viewport in the card's width context. DT writes an inline
+   table width from its intrinsic content, which can be a few pixels wider than
+   the card at desktop widths. The outer viewport remains the overflow boundary;
+   at narrow widths the intrinsic table is still allowed to scroll. */
+.table-scroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.table-scroll--data .dataTable {
+  width: 100% !important;
+}
+
+/* DataTables with their own scroll body: the wrapper must NOT scroll, so the
+   paging controls stay put when the table body scrolls sideways. The bottom
+   pager is pinned to the card's bottom edge while the page scrolls. */
+.table-scroll--dt {
+  width: 100%;
+  min-width: 0;
+  overflow-x: visible;
+}
+.table-scroll--dt .dataTable {
+  width: auto !important;
+}
+.table-scroll--dt .dataTables_paginate {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: var(--surface);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--line-soft);
+}
+.table-scroll--dt .dataTables_wrapper {
+  padding-bottom: calc(var(--space-6) + 24px);
+}
+
+/* The column dictionary's tables share the card width; long file names and
+   Entrez ids wrap instead of pushing a column off the card. */
+.table-scroll table.shiny-table {
+  min-width: 420px;
+  overflow-wrap: anywhere;
+}
+
+/* Column classes: five short columns in a fixed proportion, so "example" and
+   the long note do not fight over the width. The wrapper carries the class
+   because renderTable() ignores a class argument. */
+.table-scroll.dict-columns table { table-layout: fixed; }
+.table-scroll.dict-columns th:nth-child(1),
+.table-scroll.dict-columns td:nth-child(1) { width: 16%; }
+.table-scroll.dict-columns th:nth-child(2),
+.table-scroll.dict-columns td:nth-child(2) { width: 12%; }
+.table-scroll.dict-columns th:nth-child(3),
+.table-scroll.dict-columns td:nth-child(3) { width: 12%; }
+.table-scroll.dict-columns th:nth-child(4),
+.table-scroll.dict-columns td:nth-child(4) { width: 20%; }
+.table-scroll.dict-columns th:nth-child(5),
+.table-scroll.dict-columns td:nth-child(5) { width: 40%; }
+
+/* At narrow widths the dictionary tables keep a readable width and scroll
+   inside their card instead of wrapping one character per line. */
+.table-scroll.dict-coverage table { min-width: 560px; }
+.table-scroll.dict-columns table { min-width: 520px; }
+.table-scroll.dict-labels table { min-width: 460px; }
+
+/* -- download card grid --------------------------------------------------- */
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--card-gap);
+}
+
+.download-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--card-accent, var(--accent));
+  border-radius: var(--radius-card);
+}
+
+.download-card__title { margin: 0; font-size: var(--text-lg); }
+
+.download-card__meta {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.download-card__note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.download-card__foot {
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.download-card__foot > .btn { width: 100%; }
+.download-card__foot .btn-row { margin-top: 0; }
+.download-card__foot .btn-row .btn { width: auto; flex: 1 1 auto; }
+
+@media (min-width: 1200px) {
+  .download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 992px) {
+  .download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 576px) {
+  .download-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Per-class cards use the same grid and the same card box as the top row:
+   >=993 px three columns, <=992 two, <=576 one. The top row has two cards
+   (complete matrix and labels), so it uses two columns; this class row keeps
+   three so five class files read as 3 + 2. */
+.download-grid--class {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.download-card--class { min-height: 240px; }
+
+@media (max-width: 992px) {
+  .download-grid--class { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 576px) {
+  .download-grid--class { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The key-search hit list can hold up to 50 checkboxes; cap its height and
+   scroll inside the tab instead of pushing Add to charts off the screen. */
+.hit-choices {
+  max-height: 240px;
+  overflow-y: auto;
+  margin-top: var(--space-3);
+}
+
+/* DT Select draws the box and the tick as two pseudo-elements with different
+   vertical offsets, and the tick inherits the theme line-height. Pin both to the
+   same 14 px box so the tick sits inside the box, not below it. */
+.hit-table table.dataTable tbody td.select-checkbox,
+.hit-table table.dataTable tbody th.select-checkbox {
+  position: relative;
+}
+
+.hit-table table.dataTable tbody td.select-checkbox::before,
+.hit-table table.dataTable tbody th.select-checkbox::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+}
+
+.hit-table table.dataTable tbody tr.selected td.select-checkbox::after,
+.hit-table table.dataTable tbody tr.selected th.select-checkbox::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  line-height: 14px;
+  font-size: 12px;
+  text-align: center;
+  text-shadow: none;
+  color: var(--accent-strong);
+  content: "\2713";
+}
+
+/* -- hero ---------------------------------------------------------------- */
+
+.homepage-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-5) 0 var(--space-6);
+}
+
+.homepage-hero__text { min-width: 0; }
+
+.homepage-hero__media {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--bg);
+  aspect-ratio: 2000 / 900;
+}
+
+.homepage-hero__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--accent-strong);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-lead {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+  font-size: var(--text-lg);
+  line-height: 1.55;
+  max-width: 52ch;
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-xs);
+}
+
+/* S4d-01: a three-step quick start on the home page (the Help card is gone). */
+.hero-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+}
+
+.hero-step {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+/* -- stat tiles ---------------------------------------------------------- */
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.stat-tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+  min-width: 0;
+}
+
+.stat-tile__label {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stat-tile__value {
+  margin-top: var(--space-2);
+  font-size: var(--text-display);
+  line-height: 1.15;
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-tile__note {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+/* -- key/value list ------------------------------------------------------ */
+
+.kv-list {
+  display: grid;
+  grid-template-columns: minmax(120px, 40%) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.kv-list dt {
+  color: var(--muted);
+  font-weight: var(--weight-regular);
+}
+
+.kv-list dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* -- badges and status --------------------------------------------------- */
+
+.badge-demo,
+.badge-soft {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.badge-demo {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn-ink);
+}
+
+.badge-soft {
+  background: var(--accent-tint);
+  border: 1px solid #C9DEEB;
+  color: var(--accent-strong);
+}
+
+.status-strip {
+  padding: var(--space-3) var(--space-4);
+  margin: 0 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.status-strip--warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-line);
+  border-left-color: var(--warn-ink);
+  color: var(--warn-ink);
+}
+
+.status-strip--ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-line);
+  border-left-color: var(--ok-ink);
+  color: var(--ok-ink);
+}
+
+/* -- forms and buttons --------------------------------------------------- */
+
+.form-control,
+.form-select,
+.selectize-input,
+.btn {
+  border-radius: var(--radius-control);
+  font-size: var(--text-md);
+}
+
+.form-control,
+.form-select,
+.selectize-input {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.form-control:focus,
+.form-select:focus,
+.selectize-input.focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.btn { border-width: 1px; padding: var(--control-pad-y) var(--control-pad-x); }
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #FFFFFF;
+}
+
+.btn-primary:disabled,
+.btn-primary.disabled {
+  background: #E8EDF2;
+  border-color: var(--line);
+  color: var(--muted);
+  opacity: 1;
+}
+
+.btn-outline-secondary {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.btn-outline-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  background: var(--accent-tint);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-4);
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.field-grid .form-group,
+.field-grid .shiny-input-container {
+  margin-bottom: 0;
+  width: 100%;
+}
+
+.field-grid label { font-size: var(--text-xs); color: var(--muted); }
+
+/* -- validation and empty states ---------------------------------------- */
+
+.validation {
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-3) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.validation p { margin: 0; max-width: 72ch; }
+.validation ul { margin: var(--space-2) 0 0 var(--space-4); padding: 0; }
+.validation li { margin-bottom: var(--space-1); max-width: 72ch; }
+.validation__title { font-weight: var(--weight-semibold); }
+.validation__summary a { color: inherit; text-decoration: underline; }
+.validation__summary a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.validation:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.validation--error { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+.validation--warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+.validation--ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+
+.empty-state {
+  padding: var(--space-5);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state__title {
+  margin: 0 0 var(--space-2);
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}
+
+/* -- results ------------------------------------------------------------- */
+
+.result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.result-head__label {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.result-head__value {
+  font-size: var(--text-display);
+  line-height: 1.1;
+  font-weight: var(--weight-semibold);
+  color: var(--accent-strong);
+}
+
+.result-head__prob {
+  color: var(--muted);
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.prob-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.prob-table th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-xs);
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.prob-table td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.prob-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.class-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+}
+
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+/* -- P9 result contract -------------------------------------------------- */
+
+.result-head__sample {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.prob-table td.rank {
+  width: 2ch;
+  color: var(--muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-uncertainty {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  max-width: 72ch;
+}
+
+.result-batch-summary {
+  margin: var(--space-3) 0 var(--space-2);
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+}
+
+.result-disclaimer {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  max-width: 72ch;
+}
+
+.result-exports { margin-top: var(--space-2); }
+
+.scoring-outcome--error { color: var(--danger-ink); }
+.scoring-outcome--ok { color: var(--ok-ink); }
+
+.validation-report__status.is-error { color: var(--danger-ink); font-weight: var(--weight-semibold); }
+.validation-report__status.is-ok { color: var(--ok-ink); font-weight: var(--weight-semibold); }
+
+.validation-report td,
+.validation-report th {
+  vertical-align: top;
+  padding: 4px 8px 4px 0;
+}
+
+.validation-report code {
+  font-size: var(--text-xs);
+  word-break: break-word;
+}
+
+/* -- P11 collapsed blocks ------------------------------------------------ */
+
+/* A <details> block keeps knowledge available without spending a screen of
+   vertical space on first sight (column reference, sample table, annotation,
+   runtime files, performance record). */
+.app-details {
+  margin-top: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.app-details__summary {
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  color: var(--accent-strong);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  border-radius: var(--radius-card);
+  overflow-wrap: anywhere;
+}
+
+.app-details__summary:hover { background: var(--accent-tint); }
+
+.app-details__summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.app-details__body {
+  padding: 0 var(--space-4) var(--space-4);
+  min-width: 0;
+}
+
+.app-details .subhead:first-child { margin-top: 0; }
+
+/* Inside a collapsed block the first status strip needs no top margin. */
+.app-details__body > .status-strip:first-child { margin-top: 0; }
+
+/* -- P11 batch result ---------------------------------------------------- */
+
+.result-summary { min-width: 0; }
+
+.result-batch-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
+}
+
+.batch-confidence { margin-top: var(--space-3); }
+
+.batch-confidence .flag-low {
+  color: var(--warn-ink);
+  font-weight: var(--weight-semibold);
+}
+
+.batch-composition {
+  margin-top: var(--space-4);
+  max-width: 520px;
+}
+
+.composition-row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 2.5rem;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+}
+
+.composition-label { color: var(--ink); font-weight: var(--weight-semibold); }
+
+.composition-track {
+  height: 10px;
+  background: var(--line-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.composition-fill { height: 100%; }
+
+.composition-count {
+  color: var(--muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-exports__note { flex-basis: 100%; margin-top: var(--space-1); }
+
+/* Screen-reader-only text (a caption that would be noise on screen). */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* -- P11 model evaluation tables ----------------------------------------- */
+
+/* A confusion matrix or a ranked feature table keeps its own scroll box, so a
+   wide header can never be pushed into the neighbouring column. */
+.model-eval-table { min-width: 440px; }
+.model-eval-table caption { text-align: left; }
+
+.eval-wide { margin-top: var(--space-4); }
+
+.models-page .card-body { min-width: 0; }
+
+/* A page-level lede uses the same note rhythm as .section-head__note: 8 px
+   above, one card gap below, 72ch measure. P23: without it the Models Info
+   note used .card-note, whose bottom margin is 0, so it touched the cards. */
+.page-lede {
+  margin: var(--space-2) 0 var(--card-gap);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  max-width: 72ch;
+}
+
+/* -- P11 download card --------------------------------------------------- */
+
+.download-card__extra {
+  display: block;
+  margin-top: var(--space-2);
+  padding-left: 0;
+  text-align: left;
+  color: var(--accent-strong);
+  font-size: var(--text-xs);
+  text-decoration: underline;
+  white-space: normal;
+}
+
+/* -- tables -------------------------------------------------------------- */
+
+.table-caption {
+  margin-bottom: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.dataTables_wrapper {
+  font-size: var(--text-sm);
+}
+
+table.dataTable thead th {
+  color: var(--muted);
+  font-weight: var(--weight-medium);
+  border-bottom: 1px solid var(--line);
+}
+
+.help-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.help-table th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-xs);
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.help-table td {
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+
+/* -- lists --------------------------------------------------------------- */
+
+.plain-list { padding-left: var(--space-5); margin: 0; }
+.plain-list li { margin-bottom: var(--space-2); }
+.plain-list li:last-child { margin-bottom: 0; }
+
+/* -- step lists removed with the Methods tab (P22) ----------------------- */
+
+/* -- footer -------------------------------------------------------------- */
+
+.app-footer {
+  max-width: var(--page-max);
+  margin: var(--space-5) auto 0;
+  padding: var(--space-4) var(--page-gutter) var(--space-5);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.app-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.app-footer__note {
+  margin: var(--space-2) 0 0;
+  max-width: 72ch;
+}
+
+.app-footer__licence {
+  margin: var(--space-1) 0 0;
+  max-width: 90ch;
+}
+
+.app-footer__licence a { color: var(--accent-strong); text-decoration: underline; }
+
+/* -- introduction page (P3) ---------------------------------------------- */
+
+.section-head {
+  margin: var(--section-gap) 0 var(--card-gap);
+  padding-top: var(--card-gap);
+  border-top: 1px solid var(--line);
+}
+
+.section-head h2 { margin: 0; }
+.section-head__note {
+  margin: var(--space-2) 0 var(--card-gap);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  max-width: 72ch;
+}
+
+.subhead {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+.subhead:first-child { margin-top: 0; }
+.card-body > .card-note:first-child,
+.card-body > p:first-child { margin-top: 0; }
+
+/* Two counts that do not agree, stated next to each other instead of hidden. */
+.definition-list {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.definition-list strong { color: var(--ink); }
+
+.help-table tfoot td {
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+}
+
+.source-licence {
+  font-size: var(--text-xs);
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+
+.source-role {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin-top: 2px;
+  max-width: 58ch;
+}
+
+/* -- P19 dashboard reference tables and full-width source card ------------ */
+
+/* Horizontal rules only; the base table comes from .help-table. The fixed
+   layout makes the colgroup widths authoritative on desktop; min-width keeps
+   the table scrollable inside .table-scroll on narrow screens instead of
+   compressing every cell to a few characters. */
+.reference-table {
+  table-layout: fixed;
+  min-width: 520px;
+}
+.reference-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 var(--space-2);
+}
+.reference-table th,
+.reference-table td { padding-right: var(--space-3); }
+.reference-table th:last-child,
+.reference-table td:last-child { padding-right: 0; }
+.reference-table td { overflow-wrap: anywhere; }
+
+/* The source card is single-column and fills the card width. The 72ch measure
+   stays on every other page; the column width is the measure here. */
+.provenance-body p { max-width: none; }
+.provenance-body .kv-list {
+  grid-template-columns: minmax(110px, 150px) minmax(0, 1fr);
+}
+
+/* The Dashboard Description card opens with three paragraphs that set up the
+   Columns and Labels tables below. Each paragraph fills the card width instead
+   of stopping at the 72ch measure, so a sentence is not broken early, and the
+   gap between them is one half step so they read as one block while still
+   keeping the card's rhythm. The space to the first subheading comes from
+   .subhead (P24). */
+.dataset-description p {
+  margin: 0 0 var(--space-2);
+  max-width: none;
+}
+.dataset-description p:last-child { margin-bottom: 0; }
+
+/* -- P4 charts ----------------------------------------------------------- */
+
+.chart-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.chart-context {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  min-width: 0;
+}
+
+/* Toolbar actions (Reset, export) sit at the right of a chart or table
+   toolbar, wrap as a group, and keep their labels on one line. */
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toolbar-actions .btn {
+  white-space: nowrap;
+}
+
+.chart-note {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.chart-note:last-child { margin-bottom: 0; }
+
+/* Two stacked cards in the narrow Feature Explorer column. */
+.side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* A control that belongs to one chart, placed directly under it. */
+.chart-control {
+  margin-top: var(--space-3);
+  max-width: 420px;
+}
+
+.chart-control .form-group,
+.chart-control .shiny-input-container {
+  margin-bottom: 0;
+}
+
+/* Hover read-out: reserved height so the card does not jump when the pointer
+   enters a plot. */
+.chart-hover {
+  min-height: 20px;
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--ink);
+}
+
+/* Key search results sit inside the filter card; keep them compact. */
+.key-hits {
+  margin: var(--space-2) 0;
+  font-size: var(--text-xs);
+}
+
+.key-hits .dataTables_wrapper {
+  font-size: var(--text-xs);
+}
+
+.key-hits table.dataTable thead th {
+  font-size: var(--text-xs);
+  padding: 4px 6px;
+}
+
+.key-hits table.dataTable tbody td {
+  padding: 4px 6px;
+}
+
+.control-label--section {
+  display: block;
+  margin: var(--space-4) 0 var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* -- P10 startup banner and runtime checklist ---------------------------- */
+
+.startup-banner {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  border-left: 3px solid var(--warn-ink);
+  border-radius: var(--radius-card);
+  color: var(--warn-ink);
+}
+
+.startup-banner__title {
+  margin: 0 0 var(--space-1);
+  font-weight: var(--weight-semibold);
+}
+
+.startup-banner__list {
+  margin: var(--space-1) 0;
+  padding-left: 18px;
+}
+
+.startup-banner__list li {
+  margin: 2px 0;
+}
+
+.startup-banner__note {
+  margin: 0;
+  font-size: var(--text-xs);
+}
+
+.runtime-files,
+.performance-targets {
+  font-size: var(--text-xs);
+}
+
+.runtime-files__missing td {
+  color: var(--danger-ink);
+  font-weight: var(--weight-semibold);
+}
+
+/* -- responsive ---------------------------------------------------------- */
+
+@media (max-width: 992px) {
+  :root { --page-gutter: 16px; }
+  .homepage-hero { grid-template-columns: minmax(0, 1fr); }
+  .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 576px) {
+  :root { --page-gutter: 12px; }
+  body h1, body .h1 { font-size: 22px; }
+  .stat-row { grid-template-columns: minmax(0, 1fr); }
+  .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-head { margin-bottom: var(--space-4); }
+  .app-details__summary { padding: var(--space-3); }
+  .app-details__body { padding: 0 var(--space-3) var(--space-3); }
+  .skip-link:focus, .skip-link:focus-visible { left: var(--space-1); top: var(--space-1); }
+  .composition-row { grid-template-columns: 3.5rem minmax(0, 1fr) 2rem; }
+}
+
+/* P26: first-paint placeholders. A Shiny plot box is empty until the websocket
+   connects; the shimmer keeps the final layout and turns the wait into a
+   loading state instead of a hole that pops open. ui.js adds/removes the
+   class; the timeout in that script clears it if a widget fails. */
+.dashboard-class-chart-wrap {
+  position: relative;
+  width: 100%;
+  height: 300px;
+}
+
+.dashboard-class-chart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.shiny-plot-output,
+.shiny-image-output,
+.plotly.html-widget,
+.dashboard-class-chart-wrap {
+  position: relative;
+}
+
+.shiny-plot-output img,
+.shiny-image-output img,
+.dashboard-class-chart {
+  transition: opacity 180ms ease;
+}
+
+.shiny-plot-output.is-chart-pending img,
+.shiny-image-output.is-chart-pending img,
+.dashboard-class-chart-wrap.is-chart-pending img {
+  opacity: 0;
+}
+
+.is-chart-pending::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 6px;
+  background: linear-gradient(100deg, #F1F4F7 24%, #E4EAEF 40%, #F1F4F7 56%);
+  background-size: 220% 100%;
+  animation: chart-shimmer 1.1s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes chart-shimmer { to { background-position: -220% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-chart-pending::after { animation: none; }
+  .shiny-plot-output img,
+  .shiny-image-output img,
+  .dashboard-class-chart { transition: none; }
+}
+
+/* P24: first-load overlay. Shown until Shiny reports connected; removed by
+   app.R's script, so it never sits over a working page. */
+.app-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 2050;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #FAFBFC;
+  color: #1F2937;
+  text-align: center;
+  padding: 24px;
+}
+.app-boot--hidden { display: none; }
+.app-boot__spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #D5DCE4;
+  border-top-color: #2F6F9F;
+  border-radius: 50%;
+  animation: app-boot-spin 0.9s linear infinite;
+}
+.app-boot__title { font-size: 1.05rem; font-weight: 600; margin: 0; }
+.app-boot__note { font-size: 0.9rem; color: #4B5563; margin: 0; max-width: 46ch; }
+@keyframes app-boot-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .app-boot__spinner { animation: none; }
+}

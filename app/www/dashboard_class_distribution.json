@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-11-25T17:02:59+0800",
+  "generator": "scripts/34_build_dashboard_static.R",
+  "class_counts": {
+    "BRCA": 300,
+    "KIRC": 146,
+    "COAD": 78,
+    "LUAD": 141,
+    "PRAD": 136
+  },
+  "class_total": 801,
+  "png": {
+    "file": "dashboard_class_distribution.png",
+    "width": 1152,
+    "height": 633,
+    "sha256": "9eedad06b135b2a347d2a9b5bd4e2b26a21ef823fc85960c09a857ce0f37d485"
+  },
+  "source_manifest": {
+    "file": "pack_manifest.json",
+    "generated_at": "2026-11-08T05:50:20Z",
+    "sha256": "4893d9e24b30506ac35fb1d28c5af40bb8c6151e6e2804c1246c852ca09bad1b"
+  }
+}
