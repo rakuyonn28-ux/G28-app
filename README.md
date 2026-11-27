@@ -1,6 +1,6 @@
 # G28-app: Cancer RNA-seq Explorer and Classifier
 
-G28-app is a Shiny application for exploring a five-class cancer RNA-seq
+a Shiny application for exploring a five-class cancer RNA-seq
 dataset and predicting tumor type from gene expression profiles. It ships the
 runtime data pack and three frozen classifiers, so it runs without any training
 step or external download.
