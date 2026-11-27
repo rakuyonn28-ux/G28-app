@@ -1,0 +1,164 @@
+{
+ "generated_at": "2026-11-08T05:50:20Z",
+ "generator": "scripts/00_build_app_data.R",
+ "dataset": {
+  "name": "UCI Gene Expression Cancer RNA-Seq (TCGA PANCAN subset)",
+  "n_samples": 801,
+  "n_features": 20531,
+  "n_classes": 5,
+  "classes": [
+   "BRCA",
+   "KIRC",
+   "COAD",
+   "LUAD",
+   "PRAD"
+  ],
+  "class_counts": {
+   "BRCA": 300,
+   "KIRC": 146,
+   "COAD": 78,
+   "LUAD": 141,
+   "PRAD": 136
+  },
+  "sample_key_first": "sample_0",
+  "sample_key_last": "sample_800",
+  "feature_first": "gene_0",
+  "feature_last": "gene_20530",
+  "na_count": 0,
+  "inf_count": 0,
+  "ascii_note": "Feature keys are anonymised; expression units are undocumented."
+ },
+ "runtime_assets": {
+  "matrix": "data/expr_matrix.rds",
+  "labels": "data/labels.rds",
+  "feature_dict": "data/feature_dict.rds",
+  "pca": "data/pca.rds",
+  "loaded_by": "app/global.R via app/R/data_load.R"
+ },
+ "pca": {
+  "method": "stats::prcomp(center = TRUE, scale. = FALSE, rank. = 10)",
+  "rank": 10,
+  "var_explained_pc1_pc5": [
+   0.158386,
+   0.10504,
+   0.094722,
+   0.065008,
+   0.036156
+  ]
+ },
+ "source": {
+  "data_csv": {
+   "path": "data/data.csv",
+   "bytes": 206186150,
+   "sha256": "e3e7eff51f4a5fe5f121fb183c09786c767c755ef10d1c7b3ce3c193a7082ca9",
+   "mtime_utc": "2026-10-18T06:33:57Z",
+   "rows": 801,
+   "fields": 20532,
+   "mtime_note": "Verified download date 2026-10-18 (UTC 2026-10-18T06:33:09Z), see source.download. mtime_utc is the file write time, 48 s after the signed request. Kaggle lists 881 samples; this local copy has 801."
+  },
+  "labels_csv": {
+   "path": "data/labels.csv",
+   "bytes": 12713,
+   "sha256": "e1653ccf5a630deb3b953ccac5a8b331b89adc5433e5d2d3444c1fc01d79e7aa",
+   "mtime_utc": "2026-10-18T06:33:16Z"
+  },
+  "download": {
+   "date_local": "2026-10-18",
+   "timezone": "Asia/Shanghai",
+   "utc": {
+    "data_csv_request": "2026-10-18T06:33:09Z",
+    "data_csv_first_write": "2026-10-18T06:33:10Z",
+    "data_csv_last_write": "2026-10-18T06:33:57Z",
+    "labels_csv_request": "2026-10-18T06:33:12Z",
+    "labels_csv_last_write": "2026-10-18T06:33:16Z"
+   },
+   "retrieved_via": "Kaggle dataset 7531250 / file 11975805, served from Google Cloud Storage",
+   "referrer": "https://www.kaggle.com/",
+   "evidence": {
+    "os_metadata": "Windows Zone.Identifier alternate data stream, ZoneId=3, written by Attachment Manager at download time; raw text in docs/source_provenance/zone_identifier_*.txt",
+    "signed_url": "the GCS signed URL carries X-Goog-Date=20261018T063309Z (data.csv) and 20261018T063312Z (labels.csv); X-Goog-Expires=259200 bounds the download to 2026-10-18 .. 2026-10-21",
+    "write_time": "NTFS LastWriteTime is 48 s (data.csv) and 4 s (labels.csv) after the signed request, consistent with the browser writing the downloaded body"
+   },
+   "conclusion": "Downloaded 2026-10-18 (UTC 06:33). Machine-recorded, three independent fields agree.",
+   "residual_caveat": "OS-level metadata, not a server-side receipt: no Kaggle account download history was exported. The ADS would be lost if the file were copied by a tool that drops alternate data streams.",
+   "evidence_files": "docs/source_provenance/"
+  }
+ },
+ "verification": {
+  "matrix_vs_csv": "cell-by-cell identical (build-time assert)",
+  "matrix_reload_hash": "xxhash64 identical",
+  "labels_aligned": true,
+  "na_count": 0
+ },
+ "files": [
+  {
+   "path": "data/expr_matrix.rds",
+   "bytes": 57579424,
+   "mb": 54.9,
+   "sha256": "cab8b6a48f5a28ea6a9c21a49af9c92d45836d72fcf9dbc7513767d24b379d56",
+   "compression": "xz"
+  },
+  {
+   "path": "data/labels.rds",
+   "bytes": 2407,
+   "mb": 0,
+   "sha256": "17f492b823ed845ddf1506c2c09024c6e7848a9efbb5438f84d0dd2f8501fc40"
+  },
+  {
+   "path": "data/feature_dict.rds",
+   "bytes": 1082946,
+   "mb": 1,
+   "sha256": "5e78f0a2bc9ec7e37cbb77aad70a4bc6789290c97bfbb2e18ab0916447080478"
+  },
+  {
+   "path": "data/pca.rds",
+   "bytes": 68363,
+   "mb": 0.1,
+   "sha256": "a8c477a1f7b65ea2e5e0f633ee52c6379a28cfca197d486695c8508e6108aedf"
+  },
+  {
+   "path": "data/labels.csv",
+   "bytes": 16732,
+   "mb": 0,
+   "sha256": "8bcf39151ab589adecff5d35e9ff970aec0db0d3ce0f860a66fd44cbe4bd701a"
+  },
+  {
+   "path": "data/full_dataset.csv.gz",
+   "bytes": 72853538,
+   "mb": 69.5,
+   "sha256": "85b7c3247c14711391c7fd97676336a1a3906338c0816ef32fd2f6a1828f3760"
+  },
+  {
+   "path": "data/class_BRCA.csv.gz",
+   "bytes": 27273846,
+   "mb": 26,
+   "sha256": "1f7c24e95a1895cf2bba9cf64522b7b38d3981042b1e87e36b66a7a67a453338"
+  },
+  {
+   "path": "data/class_KIRC.csv.gz",
+   "bytes": 13261493,
+   "mb": 12.6,
+   "sha256": "a4a19ac188e31c469fb8f72dbe9d1ce6ac7c3bef281e912ff856d3dd6443ac41"
+  },
+  {
+   "path": "data/class_COAD.csv.gz",
+   "bytes": 6854296,
+   "mb": 6.5,
+   "sha256": "6f5ff1387714be8abae6068896e7c1af895e68ccc03b7ccc394212a61c4e2a09"
+  },
+  {
+   "path": "data/class_LUAD.csv.gz",
+   "bytes": 12576645,
+   "mb": 12,
+   "sha256": "1ed23a066855881f169f6186454e6e9211532c7f9512fc39dd4155537e750233"
+  },
+  {
+   "path": "data/class_PRAD.csv.gz",
+   "bytes": 12235034,
+   "mb": 11.7,
+   "sha256": "226fac8ad8a55f86e4c9f4faf907a2b416aa9910971d1d2e8838c35b31057a96"
+  }
+ ],
+ "note": "The CSV keeps the original values; only the empty first header field was renamed to sample_id. gene_XX keys are anonymised, units are undocumented.",
+ "repository_note": "expr_matrix.rds was re-compressed with xz for this repository so it stays under the hosting per-file limit. readRDS() reads it transparently, and the matrix is identical to the build output (verified with identical())."
+}

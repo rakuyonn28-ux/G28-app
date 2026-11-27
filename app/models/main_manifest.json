@@ -1,0 +1,160 @@
+{
+  "contract": "handoff_derived_v1",
+  "generated_at": "2026-11-13T19:30:11+0800",
+  "model_id": "main_v01",
+  "model": {
+    "delivered_version": "BIO215-full801-v1",
+    "n_features": 100,
+    "n_training": 801,
+    "engine": "nnet::multinom",
+    "decay": 0.1,
+    "convergence": 0,
+    "classes_model": [
+      "BRCA",
+      "COAD",
+      "KIRC",
+      "LUAD",
+      "PRAD"
+    ],
+    "classes_app": [
+      "BRCA",
+      "KIRC",
+      "COAD",
+      "LUAD",
+      "PRAD"
+    ],
+    "independent_test": false,
+    "input_scale": "Original supplied log2(norm_count+1) scale; do not log again"
+  },
+  "source": {
+    "delivered_dir": "handoff/A/full801_model_delivery",
+    "contract_dir": "handoff/model",
+    "model_md5": "715f38209e4729ba5cdad0dfb714bd09",
+    "model_sha256": "f10bad87384f71ad7db235afbbadbcac6e36a37c88a7a5b8bad5c6358de6ebc6",
+    "script_sha256": "d22296fd3c4d25fbb5eca318f4e9300d8b7b34d30978e01eedb2ff435c43f8f3",
+    "r_version": "R version 4.6.1 (2026-06-24 ucrt)",
+    "nnet_version": "7.3.21",
+    "delivered_files": {
+      "fit_validation.txt": "c1a648777d44169c7308277adce162836d45e4fb19b9a9b477ddc6a6a93572ea",
+      "full801_preprocessing.csv": "e7c528e861ae3028d49778dfed3e80d31c42047e6a6315454d1a6a43345d9dcc",
+      "full801_training_manifest.csv": "e2fdc695283b48f0c6529359d959bf4b4e9148011af302f527d2837864f9b91a",
+      "model_full801.rds": "f10bad87384f71ad7db235afbbadbcac6e36a37c88a7a5b8bad5c6358de6ebc6",
+      "sessionInfo.txt": "8d8899f1b06afdc81a61bcb95336179a45a4942b06128a18e203c54efce9654d",
+      "train_full801.R": "d22296fd3c4d25fbb5eca318f4e9300d8b7b34d30978e01eedb2ff435c43f8f3",
+      "使用说明.md": "b98527ff92b4fafc80a7472e0936d507ecc28a89e1351826c91c37ebff83a541"
+    }
+  },
+  "checks": {
+    "rerun": {
+      "status": "pass",
+      "elapsed_sec": 102.4,
+      "rscript_status": 0,
+      "features_identical": true,
+      "max_abs_mean_diff": 0,
+      "max_abs_sd_diff": 0,
+      "max_abs_coef_diff": 0,
+      "max_abs_prob_diff": 0,
+      "seed": 20261111,
+      "log": "tests/p6_train_repro.log",
+      "note": "RDS MD5 differs by serialization metadata; it is not a pass criterion."
+    },
+    "preprocess": {
+      "status": "pass",
+      "max_abs_raw_vs_packed": 0,
+      "max_abs_app_vs_script": 0,
+      "function_file": "app/R/main_preprocess.R"
+    },
+    "prediction": {
+      "status": "pass",
+      "labels_identical": true,
+      "max_abs_prob_diff": 0,
+      "row_sums_one": true,
+      "tolerance": 1e-06
+    }
+  },
+  "split": {
+    "status": "not_extracted",
+    "reason": "The delivered refit uses all 801 samples (no held-out split), so there is no partition to extract. split_ids.csv is intentionally not written."
+  },
+  "example": {
+    "sample_ids": [
+      "sample_4",
+      "sample_6"
+    ],
+    "classes": [
+      "BRCA",
+      "KIRC"
+    ],
+    "note": "Real training rows; their probabilities are not generalisation evidence."
+  },
+  "derived": {
+    "features.csv": {
+      "path": "features.csv",
+      "bytes": 7712,
+      "sha256": "98cf562453d83f2b545069e877cad612de858f119f28b7ad8b795fa699f95ca7",
+      "rows": 100,
+      "cols": 7
+    },
+    "example_input.csv": {
+      "path": "example_input.csv",
+      "bytes": 3222,
+      "sha256": "0af2b4570a2e464b995c5c4771ed97e26fb051e225fb1cff2e5c2745e26413d6",
+      "rows": 2,
+      "cols": 102
+    },
+    "expected_output.csv": {
+      "path": "expected_output.csv",
+      "bytes": 301,
+      "sha256": "56ba9b671948f6426a9d5e3e171c249806af99b90fff14c9032844493dcfa1b6",
+      "rows": 2,
+      "cols": 8
+    },
+    "metrics.json": {
+      "path": "metrics.json",
+      "bytes": 869,
+      "sha256": "4aca4a2a38758c87f6664581a078ebd1f1e9876666674f28151333a343d54d7f"
+    },
+    "model_card.md": {
+      "path": "model_card.md",
+      "bytes": 2057,
+      "sha256": "1f7257b6f86298924de90213f92dbcb0650e015c95e6ca61e4383c39c354f1ca"
+    }
+  },
+  "app_artifacts": {
+    "main_model_v01.rds": {
+      "path": "app/models/main_model_v01.rds",
+      "bytes": 1622833,
+      "sha256": "f10bad87384f71ad7db235afbbadbcac6e36a37c88a7a5b8bad5c6358de6ebc6"
+    },
+    "features.csv": {
+      "path": "app/models/features.csv",
+      "bytes": 7712,
+      "sha256": "98cf562453d83f2b545069e877cad612de858f119f28b7ad8b795fa699f95ca7"
+    },
+    "main_model_card.md": {
+      "path": "app/models/main_model_card.md",
+      "bytes": 2057,
+      "sha256": "1f7257b6f86298924de90213f92dbcb0650e015c95e6ca61e4383c39c354f1ca"
+    },
+    "main_expected_output.csv": {
+      "path": "app/models/main_expected_output.csv",
+      "bytes": 301,
+      "sha256": "56ba9b671948f6426a9d5e3e171c249806af99b90fff14c9032844493dcfa1b6"
+    },
+    "main_metrics.json": {
+      "path": "app/models/main_metrics.json",
+      "bytes": 869,
+      "sha256": "4aca4a2a38758c87f6664581a078ebd1f1e9876666674f28151333a343d54d7f"
+    },
+    "example_full_matrix.csv": {
+      "path": "app/examples/example_full_matrix.csv",
+      "bytes": 716269,
+      "sha256": "1e4f163f7df04e338c27628cbb812ae4c417daa15f6b36e132076d5c05a7564d"
+    },
+    "full_matrix_header.csv": {
+      "path": "app/examples/templates/full_matrix_header.csv",
+      "bytes": 214742,
+      "sha256": "10d0fd3106b9c0afd37a658eb7e7a25b4808d5aa14742ae41a54b614ee1d8caf"
+    }
+  }
+}

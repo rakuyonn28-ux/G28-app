@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-11-19T19:18:34+0800",
+  "date": "2026-11-15",
+  "machine": "HUAWEI - Windows, R 4.6.1",
+  "first_interactive_s": 1.363,
+  "filter_s": 0.514,
+  "prediction_s": 0.523,
+  "r_side_measured_at": "2026-11-19T19:18:34+0800",
+  "r_side": {
+    "app_start_s": 4.09,
+    "pack_load_s": 1.19,
+    "filter_ms_per_call": 0.56,
+    "predict_panel_ms_per_call": 2.26,
+    "predict_main_ms_per_call": 39,
+    "predict_pathway_ms_per_call": 5.96,
+    "gsva_namespace_s": 6.44,
+    "score_profile_cold_s": 0.29,
+    "score_profile_warm_s": 0.28
+  },
+  "targets": {
+    "first_interactive_s": 3,
+    "filter_s": 1,
+    "prediction_s": 2
+  },
+  "note": "Project targets for this coursework app, not an official Shiny or R standard. Browser timings are the quiet 2026-11-15 run measured by scripts/p10_robustness_check.js in a headless Chrome or Edge; the R-side numbers were re-measured on 2026-11-19 (r_side_measured_at), and the R4 fields separate the GSVA namespace load (gsva_namespace_s), the first score_profile call (cold) and the second (warm). A different machine or a deployed instance will differ."
+}

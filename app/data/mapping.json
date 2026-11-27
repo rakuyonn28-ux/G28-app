@@ -1,0 +1,66 @@
+{
+  "mapping_id": "uci_synapse_gene_20261108",
+  "status": "verified",
+  "created_at": "2026-11-08T12:50:52Z",
+  "table_hash": "03fd76e96a0fa842",
+  "coverage": {
+    "features": 20531,
+    "mapped": 20531,
+    "unmapped": 0,
+    "ambiguous": 0,
+    "duplicate_entrez": 0,
+    "duplicate_gene_id": 0,
+    "excluded": 0,
+    "unknown_symbol": 29,
+    "non_numeric_entrez": 0,
+    "unique_entrez": 20531,
+    "biotype_annotated": 0,
+    "biotype_note": "Biotype is not annotated: no Ensembl/biotype annotation is available offline, and none is inferred from the symbol."
+  },
+  "source": {
+    "path": "data/unc.edu_PANCAN_IlluminaHiSeq_RNASeqV2.geneExp.tsv",
+    "bytes": 1762377489,
+    "sha256": "7ca80e781ce4d5c2d77d8b4aaf53c23d45c9953ba0d614859850ba1b6a36cbd3",
+    "gene_rows": 20531,
+    "sample_columns": 10471,
+    "first_sample_column": "TCGA-OR-A5J1-01A-11R-A29S-07",
+    "last_sample_column": "TCGA-ZQ-A9CR-01A-11R-A39E-31",
+    "gene_id_format": "symbol|Entrez"
+  },
+  "verification": {
+    "method": "Order-free per-sample statistics (mean, sd, five quantiles) locate each of the 801 samples in exactly one TCGA column; the matched pairs are then compared cell by cell after log2(value + 1). The second step is what tests the gene_XX row order, because a permuted feature axis would still pass the first step.",
+    "crosswalk": {
+      "samples": 801,
+      "matched": 801,
+      "ambiguous": 0,
+      "unmatched": 0,
+      "unique_tcga_columns": 801,
+      "columns_searched": 10471,
+      "tolerance": 1e-06,
+      "max_stat_diff": 4.94608798362606e-11
+    },
+    "cell_check": {
+      "samples": 801,
+      "features": 20531,
+      "cells": 16445331,
+      "max_abs_diff": 4.99991159585988e-11,
+      "tolerance": 1e-08,
+      "transform": "log2(reference value + 1)",
+      "median_abs_diff": 4.99920105312412e-11,
+      "over_tolerance": 0
+    },
+    "row_order": "identity: gene_i is Synapse data row i + 1",
+    "verdict": "verified: the feature axis and the reference gene rows are the same order"
+  },
+  "rules": {
+    "key": "gene_XX stays the model key, Entrez is the pathway key, and the source symbol is a display candidate only - it is not an approved HGNC symbol.",
+    "unknown_symbol": "Rows whose source symbol is '?' keep their Entrez id and an empty symbol.",
+    "duplicates": "This source has no duplicate Entrez ids. A future duplicate would be excluded from pathway matching, not resolved by taking the first row.",
+    "biotype": "Biotype is not annotated: no Ensembl/biotype annotation is available offline, and none is inferred from the symbol."
+  },
+  "artifact": {
+    "path": "data/feature_map.rds",
+    "bytes": 320372,
+    "sha256": "4a71a98d49afe84d609f9e886ef14991f8cd6f8dad1b6c910689c2e2db4a672e"
+  }
+}
