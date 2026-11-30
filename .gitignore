@@ -3,6 +3,8 @@
 .RData
 .Ruserdata
 .Renviron
+.env
+.env.*
 
 .DS_Store
 Thumbs.db
